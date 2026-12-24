@@ -1,0 +1,794 @@
+/* ==========================================================================
+   FLAVOR TOWN RESTAURANT - EXTERNAL STYLESHEET (style.css)
+   Clean, Well-Organized Lab-Level CSS Divided Into 12 Clear Sections:
+   - Element Selectors (*, body, h1-h4, p, a, ul, blockquote, mark)
+   - Class Selectors (.container, .card, .btn, .nav-link, .dish-img, .form-half)
+   - ID Selectors (#top-navbar, #hero-section, #basket-box, #site-footer)
+   - Layout via display: inline-block, margin, padding, border-radius, position: sticky
+   ========================================================================== */
+
+/* ==========================================================================
+   SECTION 1: CSS RESET & ELEMENT SELECTORS (Used in All 7 Pages)
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #FAF6F0;
+  color: #231B16;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+  margin-bottom: 10px;
+  line-height: 1.28;
+}
+
+p {
+  margin-bottom: 12px;
+  color: #5C5047;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul {
+  list-style-type: none;
+}
+
+blockquote {
+  background-color: #F2EAE0;
+  border-left: 4px solid #D95D24;
+  padding: 12px 16px;
+  margin-top: 14px;
+  font-style: italic;
+  color: #231B16;
+  border-radius: 6px;
+}
+
+mark {
+  background-color: #F6E7C8;
+  color: #A8481A;
+  padding: 2px 10px;
+  border-radius: 6px;
+  border-bottom: 2px solid #E5A93C;
+}
+
+/* ==========================================================================
+   SECTION 2: LAYOUT CONTAINERS (Used in All 7 Pages)
+   ========================================================================== */
+.container {
+  width: 92%;
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.section-box {
+  padding: 58px 0;
+}
+
+.warm-bg {
+  background-color: #F2EAE0;
+}
+
+.center-heading {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+/* ==========================================================================
+   SECTION 3: STICKY TOP NAVIGATION BAR (Used in All 7 Pages)
+   ========================================================================== */
+#top-navbar {
+  background-color: #1C1410;
+  color: #FFFFFF;
+  padding: 13px 0;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 2px solid #D95D24;
+}
+
+.brand-box {
+  display: inline-block;
+  vertical-align: middle;
+  width: 21%;
+}
+
+.brand-title {
+  display: block;
+  font-size: 20px;
+  font-weight: bold;
+  color: #E5A93C;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  display: block;
+  font-size: 10px;
+  color: #D1C4B8;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.nav-links-box {
+  display: inline-block;
+  vertical-align: middle;
+  width: 78%;
+  text-align: right;
+}
+
+.nav-link {
+  display: inline-block;
+  padding: 7px 10px;
+  margin: 0 1px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  color: #EAE0D5;
+  white-space: nowrap;
+}
+
+.nav-link:hover {
+  background-color: #D95D24;
+  color: #FFFFFF;
+}
+
+.active-link {
+  background-color: #D95D24;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   SECTION 4: TWO-COLUMN HERO SECTION (Used in index.html)
+   ========================================================================== */
+#hero-section {
+  background-color: #1C1410;
+  color: #FFFFFF;
+  padding: 64px 0;
+}
+
+.hero-left {
+  display: inline-block;
+  vertical-align: middle;
+  width: 54%;
+  padding-right: 24px;
+}
+
+.hero-right {
+  display: inline-block;
+  vertical-align: middle;
+  width: 44%;
+  text-align: center;
+}
+
+#hero-section h1 {
+  font-size: 42px;
+  color: #FFFFFF;
+  margin: 10px 0 14px 0;
+}
+
+.hero-desc {
+  color: #DDD0C4;
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+.hero-quote {
+  color: #E5A93C;
+  font-size: 14.5px;
+  margin-bottom: 24px;
+}
+
+.hero-buttons {
+  margin-bottom: 28px;
+}
+
+.stats-bar {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  padding-top: 18px;
+}
+
+.stat-box {
+  display: inline-block;
+  width: 145px;
+  margin-right: 10px;
+}
+
+.stat-box b {
+  font-size: 21px;
+  color: #E5A93C;
+}
+
+.stat-box span {
+  font-size: 13px;
+  color: #C9B9AA;
+}
+
+.showcase-card {
+  background-color: #2A1F19;
+  border: 1px solid #E5A93C;
+  border-radius: 16px;
+  padding: 18px;
+  text-align: center;
+}
+
+.hero-dish-img {
+  width: 100%;
+  max-width: 390px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+
+.gold-badge {
+  display: inline-block;
+  background-color: #E5A93C;
+  color: #1C1410;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+.showcase-card h3 {
+  color: #FFFFFF;
+  font-size: 20px;
+}
+
+.showcase-card p {
+  color: #D6C7B9;
+  font-size: 14px;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   SECTION 5: SUB-PAGE HEADER BANNER (Used in menu, build, offers, reservation, about, contact)
+   ========================================================================== */
+.page-header {
+  background-color: #1C1410;
+  color: #FFFFFF;
+  padding: 46px 0;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 35px;
+  color: #FFFFFF;
+}
+
+.page-header p {
+  color: #D4C6B8;
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   SECTION 6: BADGES & BUTTONS (Used in All 7 Pages)
+   ========================================================================== */
+.badge {
+  display: inline-block;
+  background-color: rgba(217, 93, 36, 0.15);
+  color: #D95D24;
+  font-size: 11.5px;
+  font-weight: bold;
+  padding: 5px 12px;
+  border-radius: 20px;
+  margin-bottom: 8px;
+}
+
+#hero-section .badge,
+.page-header .badge {
+  background-color: rgba(229, 169, 60, 0.2);
+  color: #E5A93C;
+}
+
+.btn {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: bold;
+  cursor: pointer;
+  border: 2px solid transparent;
+  margin: 4px 6px 4px 0;
+}
+
+.btn-small {
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.full-btn {
+  width: 100%;
+  margin: 10px 0 0 0;
+}
+
+.btn-primary {
+  background-color: #D95D24;
+  color: #FFFFFF;
+}
+
+.btn-primary:hover {
+  background-color: #B84917;
+}
+
+.btn-outline {
+  border-color: #E5A93C;
+  color: #E5A93C;
+  background-color: transparent;
+}
+
+.btn-outline:hover {
+  background-color: #E5A93C;
+  color: #1C1410;
+}
+
+.btn-dark-outline {
+  border-color: #1C1410;
+  color: #1C1410;
+  background-color: transparent;
+}
+
+.btn-dark-outline:hover {
+  background-color: #1C1410;
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   SECTION 7: CARDS, IMAGES & DIVIDERS (Used in All 7 Pages)
+   ========================================================================== */
+.cards-row {
+  text-align: center;
+}
+
+.card {
+  background-color: #FFFFFF;
+  border: 1px solid #E4D9CC;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.card-third {
+  display: inline-block;
+  width: 30.5%;
+}
+
+.card-half {
+  display: inline-block;
+  width: 47%;
+}
+
+.card-two-thirds {
+  display: inline-block;
+  width: 60%;
+}
+
+.card-one-third {
+  display: inline-block;
+  width: 35%;
+}
+
+.highlight-border {
+  border: 2px solid #D95D24;
+}
+
+.card-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.dish-img {
+  width: 100%;
+  height: 185px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid #E4D9CC;
+}
+
+.text-link {
+  color: #D95D24;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.price-badge {
+  float: right;
+  font-weight: bold;
+  color: #D95D24;
+  font-size: 16px;
+}
+
+.cat-label {
+  display: inline-block;
+  background-color: #F2EAE0;
+  color: #5C5047;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+}
+
+.kcal-text {
+  font-size: 13px;
+  color: #685B52;
+  margin-right: 12px;
+}
+
+.light-line {
+  border: 0;
+  border-top: 1px solid #E4D9CC;
+  margin: 12px 0;
+}
+
+.dashed-line {
+  border: 0;
+  border-top: 2px dashed #E4D9CC;
+  margin: 18px 0;
+}
+
+/* ==========================================================================
+   SECTION 8: MENU FILTER & ONLINE ORDER BASKET (Used in menu.html & build.html)
+   ========================================================================== */
+.filter-bar {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  margin: 4px;
+  border-radius: 20px;
+  border: 1px solid #D9C5B0;
+  background-color: #FFFFFF;
+  color: #231B16;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.filter-btn:hover,
+.active-filter {
+  background-color: #D95D24;
+  color: #FFFFFF;
+  border-color: #D95D24;
+}
+
+#basket-box {
+  background-color: #FFFDF9;
+  border: 2px solid #E5A93C;
+  margin-bottom: 28px;
+}
+
+.basket-total-line {
+  font-size: 18px;
+  color: #D95D24;
+}
+
+/* ==========================================================================
+   SECTION 9: FORMS, MEAL BUILDER & PROMO DISPLAY (Used in menu, build, offers, reservation, contact)
+   ========================================================================== */
+.form-field {
+  margin-bottom: 14px;
+}
+
+.form-half {
+  display: inline-block;
+  vertical-align: top;
+  width: 48.5%;
+  margin-right: 1%;
+}
+
+.form-field label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  font-size: 14px;
+}
+
+.input-box {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #D9C5B0;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: #FAF6F0;
+}
+
+.option-item {
+  padding: 10px;
+  margin-bottom: 8px;
+  background-color: #FAF6F0;
+  border: 1px solid #E4D9CC;
+  border-radius: 8px;
+}
+
+.combo-prices {
+  font-size: 18px;
+  margin: 14px 0;
+}
+
+.promo-box-display {
+  background-color: #FAF6F0;
+  border: 2px dashed #D95D24;
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  margin: 16px 0;
+}
+
+#vip-code {
+  color: #1C1410;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+.info-note {
+  color: #246B3B;
+  font-weight: bold;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.success-box {
+  margin-top: 16px;
+  padding: 14px;
+  background-color: #E8F6EE;
+  border: 1px solid #8FD1A6;
+  border-radius: 8px;
+  color: #246B3B;
+  font-weight: bold;
+}
+
+/* ==========================================================================
+   SECTION 10: DEFINITION LIST, HOURS TABLE & STARS (Used in about.html & contact.html)
+   ========================================================================== */
+.pillars-list dt {
+  margin-top: 12px;
+  color: #1C1410;
+}
+
+.pillars-list dd {
+  margin-left: 16px;
+  margin-bottom: 12px;
+  color: #5C5047;
+  font-size: 14px;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.hours-table th {
+  background-color: #1C1410;
+  color: #FFFFFF;
+  padding: 10px;
+  text-align: left;
+}
+
+.hours-table td {
+  padding: 10px;
+  border: 1px solid #D9C5B0;
+  font-size: 14px;
+}
+
+.stars-text {
+  color: #E5A93C;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   SECTION 11: UNIFIED FOOTER (Used in All 7 Pages)
+   ========================================================================== */
+#site-footer {
+  background-color: #1C1410;
+  color: #D4C6B8;
+  padding: 42px 0 20px 0;
+  margin-top: 30px;
+}
+
+.footer-col {
+  display: inline-block;
+  vertical-align: top;
+  width: 31%;
+  margin: 6px;
+}
+
+.footer-col h3,
+.footer-col h4 {
+  color: #E5A93C;
+}
+
+.footer-col p,
+.footer-col li {
+  color: #C9B9AA;
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.footer-line {
+  border: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  margin: 20px 0;
+}
+
+.copyright {
+  text-align: center;
+  font-size: 13px;
+  color: #C9B9AA;
+}
+
+/* ==========================================================================
+   SECTION 12: RESPONSIVE MOBILE VIEW (Used in All 7 Pages)
+   ========================================================================== */
+@media (max-width: 820px) {
+  .brand-box,
+  .nav-links-box,
+  .hero-left,
+  .hero-right,
+  .card-third,
+  .card-half,
+  .card-two-thirds,
+  .card-one-third,
+  .form-half,
+  .footer-col {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 10px 0;
+  }
+}
+
+
+/* ==========================================================================
+   SECTION 13: COMBINATOR SELECTORS, VALIDATION MESSAGES & ADMIN DASHBOARD
+   ========================================================================== */
+.hidden {
+  display: none;
+}
+
+#top-navbar .nav-links-box > a {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cards-row > .card {
+  box-shadow: 0 3px 10px rgba(35, 27, 22, 0.05);
+}
+
+.error-box {
+  margin-top: 14px;
+  padding: 13px;
+  background-color: #FDECEA;
+  border: 1px solid #E08A82;
+  border-radius: 8px;
+  color: #9E2A2B;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.field-error {
+  display: block;
+  color: #B8292F;
+  font-size: 12.5px;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.input-invalid {
+  border-color: #B8292F;
+  background-color: #FFF6F6;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  background-color: #FFFFFF;
+}
+
+.admin-table th {
+  background-color: #1C1410;
+  color: #FFFFFF;
+  padding: 10px 12px;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+.admin-table td {
+  padding: 10px 12px;
+  border: 1px solid #E4D9CC;
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+
+.admin-table tr:hover td {
+  background-color: #FAF6F0;
+}
+
+.kpi-card {
+  display: inline-block;
+  width: 22.5%;
+  background-color: #FFFFFF;
+  border: 1px solid #E4D9CC;
+  border-top: 4px solid #D95D24;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 8px 0.8%;
+  text-align: center;
+  vertical-align: top;
+}
+
+.kpi-card h2 {
+  color: #D95D24;
+  font-size: 28px;
+  margin-bottom: 4px;
+}
+
+.kpi-card span {
+  font-size: 13px;
+  font-weight: bold;
+  color: #5C5047;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 14px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-pending {
+  background-color: #FFF3CD;
+  color: #856404;
+}
+
+.status-preparing {
+  background-color: #D1ECF1;
+  color: #0C5460;
+}
+
+.status-delivered,
+.status-confirmed,
+.status-completed {
+  background-color: #D4EDDA;
+  color: #155724;
+}
+
+.status-cancelled {
+  background-color: #F8D7DA;
+  color: #721C24;
+}
+
+.inline-form {
+  display: inline-block;
+  margin: 2px;
+}
+
+.select-mini {
+  padding: 5px 8px;
+  border: 1px solid #D9C5B0;
+  border-radius: 6px;
+  font-size: 12.5px;
+  background-color: #FAF6F0;
+}
+
+@media (max-width: 820px) {
+  .kpi-card {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+  }
+}
