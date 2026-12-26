@@ -30,7 +30,7 @@ $promosRes = $conn->query("SELECT code, discount_percent, min_order, description
         <p>2 Flavor Town Ribeye Steaks + Truffle Halloumi Starter + 2 Fresh Mango Mint Coolers.</p>
         <p class="combo-prices">
           Old Price: <del>875 EGP</del> &nbsp;&nbsp;
-          Now Only: <mark><b>649 EGP</b></mark>
+          Now Only: <span class="highlight"><b>649 EGP</b></span>
         </p>
         <a href="reservation.php" class="btn btn-primary">Book Table for This Deal</a>
       </div>

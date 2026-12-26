@@ -52,7 +52,7 @@ blockquote {
   border-radius: 6px;
 }
 
-mark {
+.highlight {
   background-color: #F6E7C8;
   color: #A8481A;
   padding: 2px 10px;
@@ -790,5 +790,11 @@ mark {
     display: block;
     width: 100%;
     margin: 8px 0;
+  }
+
+  .admin-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
   }
 }

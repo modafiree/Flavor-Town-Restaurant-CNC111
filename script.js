@@ -157,7 +157,7 @@ function filterMenuAjax(category) {
         var safeName = escapeHtml(item.name);
         var safeDesc = escapeHtml(item.description);
         var safeImg  = escapeHtml(item.image_path);
-        var jsName   = item.name.replace(/'/g, "\'");
+        var jsName   = item.name.replace(/'/g, "\\'");
 
         html +=
           '<div class="card card-third dish-card ' + escapeHtml(item.category) + '">' +
@@ -292,7 +292,7 @@ function confirmOnlineOrder() {
     customer_phone: document.getElementById("cust-phone").value.trim(),
     delivery_address: document.getElementById("cust-address").value.trim(),
     items_summary: basketItems.join(", "),
-    promo_code: promoApplied,
+    promo_code: (promoApplied !== "" && subtotalPrice >= promoMinimum) ? promoApplied : "",
     total_price: parseFloat(document.getElementById("basket-total").innerHTML)
   };
 
@@ -339,6 +339,7 @@ function clearBasket() {
 var customDiscountRate = 0;
 var customPromoMinimum = 0;
 var customPromoApplied = "";
+var customSubtotal = 0;
 
 function calculateMeal() {
   var price = 0;
@@ -406,6 +407,8 @@ function calculateMeal() {
     calories += 70;
   }
 
+  customSubtotal = price;
+
   var discountAmount = 0;
   if (customDiscountRate > 0) {
     if (price >= customPromoMinimum) {
@@ -448,7 +451,8 @@ function toggleCustomAddress() {
 
 function applyCustomPromo() {
   var code = document.getElementById("custom-promo-input").value.trim().toUpperCase();
-  var currentTotal = parseFloat(document.getElementById("meal-price").innerHTML);
+  calculateMeal();
+  var baseSubtotal = customSubtotal;
 
   if (!REGEX_PROMO.test(code)) {
     customDiscountRate = 0;
@@ -461,7 +465,7 @@ function applyCustomPromo() {
 
   postJsonAjax(
     "api/check_promo.php",
-    { code: code, subtotal: currentTotal },
+    { code: code, subtotal: baseSubtotal },
     function (data) {
       customDiscountRate = data.discount_percent;
       customPromoMinimum = data.min_order;
@@ -571,6 +575,19 @@ function bookTable() {
   var nameOk   = validateField("res-name", "err-res-name", REGEX_NAME, "Enter a valid full name (3-50 English letters).");
   var phoneOk  = validateField("res-phone", "err-res-phone", REGEX_PHONE, "Enter a valid 11-digit Egyptian mobile (e.g., 01001234567).");
   var dateOk   = validateField("res-date", "err-res-date", REGEX_DATE, "Please select a valid reservation date.");
+  if (dateOk) {
+    var dateInputEl = document.getElementById("res-date");
+    var dateErrorEl = document.getElementById("err-res-date");
+    var now = new Date();
+    var todayStr = now.getFullYear() + "-" +
+      ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
+      ("0" + now.getDate()).slice(-2);
+    if (dateInputEl.value < todayStr) {
+      dateErrorEl.innerHTML = "Visit date cannot be in the past.";
+      dateInputEl.classList.add("input-invalid");
+      dateOk = false;
+    }
+  }
   var timeOk   = validateField("res-time", "err-res-time", REGEX_TIME, "Please select a valid arrival time.");
   var guestsOk = validateField("res-guests", "err-res-guests", REGEX_GUESTS, "Guests count must be between 1 and 50.");
 

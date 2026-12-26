@@ -105,4 +105,4 @@ INSERT INTO reviews (reviewer_name, rating, review_text) VALUES
 
 -- Seed Default Admin Account (Username: admin | Password: flavor2026)
 INSERT INTO admin_users (username, password_hash) VALUES
-('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+('admin', '$2y$12$xjP4GyexzO9aSWgMOjHVbeiTqCmeMuI517963ob/99/SaO81lfxsi');

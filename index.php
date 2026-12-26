@@ -124,7 +124,7 @@ $featuredRes = $conn->query("SELECT name, price, description, image_path, badge_
           <span class="price-badge"><?php echo number_format((float)$dish['price'], 0); ?> EGP</span>
           <h3><?php echo htmlspecialchars($dish['name'], ENT_QUOTES, 'UTF-8'); ?></h3>
           <p><?php echo htmlspecialchars($dish['description'], ENT_QUOTES, 'UTF-8'); ?></p>
-          <mark><?php echo htmlspecialchars($dish['badge_tag'], ENT_QUOTES, 'UTF-8'); ?></mark>
+          <span class="highlight"><?php echo htmlspecialchars($dish['badge_tag'], ENT_QUOTES, 'UTF-8'); ?></span>
         </div>
 <?php endwhile; ?>
       </div>
